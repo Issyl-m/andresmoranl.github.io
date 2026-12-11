@@ -13,7 +13,7 @@
         :root {
             /* --- Backgrounds (Optimized for Contrast & Low Glare) --- */
             --bg-color: #f3f6f3;        /* Soft, warm paper-like off-white to eliminate harsh screen glare */
-            --container-bg: #dedede;    /* Pure white container for maximum clarity of text blocks */
+            --container-bg: #efefef;    /* Pure white container for maximum clarity of text blocks */
 
             /* --- Typography & Readability --- */
             --text-color: #0f1f17;      /* Extremely dark forest green/black for highest possible text sharpness */
@@ -24,8 +24,8 @@
             --letter-spacing: 0.015em;  /* Slight tracking boost for cleaner letter distinction */
 
             /* --- UI & Accents --- */
-            --accent-color: #007f4f;    
-            --border-color: #c4d4c7;    
+            --accent-color: #505090;    
+            --border-color: #cccccc;    
             --glow-color: rgba(0, 79, 68, 0.12); 
         }
 
@@ -199,7 +199,7 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: rgba(15, 23, 42, 0.5);
+            /*background: rgba(255-15, 255-23, 255-42, 0.5);*/
             z-index: 9999;
             justify-content: center;
             align-items: center;
@@ -939,6 +939,20 @@
                         activeElement.isContentEditable
                     );
 
+                /*
+                 * ----------------------------------------------------
+                 * Ctrl+Shift
+                 * ----------------------------------------------------
+                 */
+                if (
+                    (e.ctrlKey && e.shiftKey) 
+                ) {
+                    e.preventDefault();
+
+                    MathJax.Hub.Queue(["Typeset",MathJax.Hub,"MathDiv"]);
+
+                    return;
+                }
                 /*
                  * ----------------------------------------------------
                  * Ctrl/Cmd + L
@@ -2769,6 +2783,24 @@
             'DOMContentLoaded',
             initBook
         );
+
+        window.addEventListener('wheel', (e) => {
+            e.preventDefault(); 
+
+            if (activePopupStack.length == 0) {
+                popup = window;
+            } else {
+                popup = activePopupStack[
+                    activePopupStack.length - 1
+                ].getElementsByClassName('preview-box')[0];
+            }
+
+            popup.scrollBy({
+                top: e.deltaY,
+                left: e.deltaX,
+                behavior: 'auto' 
+            });
+        }, { passive: false });
     </script>
 
 </body>
